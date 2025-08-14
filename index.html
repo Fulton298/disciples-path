@@ -20,6 +20,13 @@
     <!-- App manifest to enable Add to Home Screen on mobile.  Icons live in the icons/ folder. -->
     <link rel="manifest" href="manifest.json" />
   </head>
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
   <body>
     <header>
       <h1>Disciple's Path</h1>
