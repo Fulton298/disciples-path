@@ -1,0 +1,81 @@
+<!--
+  Disciple's Path
+  A minimal progressive web‑style app for living the Gospel each day.
+
+  This static site implements a simple version of the "Disciple’s Path" concept.  It provides
+  daily Gospel tasks, a temptation scenario, an honesty/hiddenness tracker and a nightly
+  examen journal.  All data is stored locally in the browser using localStorage.  You can
+  deploy this folder to any static host (e.g. Netlify, Vercel, or GitHub Pages) to make
+  it available on the web.
+
+  Designed and written by ChatGPT.
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disciple's Path</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- App manifest to enable Add to Home Screen on mobile.  Icons live in the icons/ folder. -->
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <header>
+      <h1>Disciple's Path</h1>
+      <nav>
+        <button id="tabToday" class="active">Today</button>
+        <button id="tabVirtues">Virtues</button>
+        <button id="tabExamen">Examen</button>
+      </nav>
+    </header>
+    <main>
+      <!-- Today tab content -->
+      <section id="todaySection" class="tab-section">
+        <h2>Today&rsquo;s Gospel</h2>
+        <div class="input-group">
+          <label for="gospelRef">Gospel reference:</label>
+          <input type="text" id="gospelRef" placeholder="e.g. Luke 10:25–37" />
+        </div>
+        <div class="input-group">
+          <label for="themeInput">Personal theme/intention:</label>
+          <input type="text" id="themeInput" placeholder="e.g. Mercy, Patience" />
+        </div>
+        <button id="generateTasks">Generate Tasks</button>
+        <div id="tasksContainer" class="tasks"></div>
+        <div id="scoreDisplay" class="score"></div>
+        <h3>Temptation Encounter</h3>
+        <div id="temptationContainer" class="temptation"></div>
+      </section>
+      <!-- Virtues tab content -->
+      <section id="virtuesSection" class="tab-section hidden">
+        <h2>Your Virtue Progress</h2>
+        <p>
+          This chart shows how your daily actions nurture the theological and cardinal virtues.
+          Each completion adds a point toward the associated virtue.  Hidden acts earn an
+          additional bonus.  Strive for steady growth rather than large spikes.
+        </p>
+        <canvas id="virtueChart" width="400" height="300"></canvas>
+      </section>
+      <!-- Examen tab content -->
+      <section id="examenSection" class="tab-section hidden">
+        <h2>Nightly Examen</h2>
+        <p>
+          Take a quiet moment this evening to review your day with God.  Thank Him for
+          blessings, notice where you grew and where you struggled, and invite His grace for
+          tomorrow.  Your notes are private and saved only on your device.
+        </p>
+        <textarea id="examenNotes" placeholder="Write your examen reflections here..."></textarea>
+        <button id="saveExamen">Save Examen</button>
+        <div id="examenStatus" class="status"></div>
+      </section>
+    </main>
+    <footer>
+      <small>
+        Scoring in this app visualises virtue growth; salvation is God&rsquo;s free gift of grace.
+        <a href="https://www.vatican.va/archive/ccc_css/archive/catechism/p3s1c1a7.htm" target="_blank" rel="noopener noreferrer">Learn more</a>.
+      </small>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
